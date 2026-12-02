@@ -1,0 +1,40 @@
+@host = http://localhost:5108
+
+### Каталог продуктів
+GET {{host}}/api/products
+
+### Отримання списку всіх замовлень
+GET {{host}}/api/orders
+
+### Створення нового замовлення
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": 103,
+  "productIds": [2, 4]
+}
+
+### Оновлення даних замовлення
+PUT {{host}}/api/orders/3
+Content-Type: application/json
+
+{
+  "customerId": 103,
+  "productIds": [2, 3, 3]
+}
+
+### Видалення замовлення
+DELETE {{host}}/api/orders/1
+
+### Помилка: замовлення не існує (404)
+GET {{host}}/api/orders/1
+
+### Помилка: неіснуючий продукт (400)
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": 103,
+  "productIds": [1, 99]
+}
