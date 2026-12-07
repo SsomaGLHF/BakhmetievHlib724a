@@ -1,0 +1,4 @@
+# Зовнішні бібліотеки, необхідні для роботи застосунку
+# (tkinter, csv, configparser, math, datetime, pathlib -- вбудовані у Python)
+
+matplotlib>=3.5.0

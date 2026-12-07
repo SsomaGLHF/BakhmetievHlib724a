@@ -1,0 +1,6 @@
+﻿name,lat,lon,type
+Attic,50.4540,30.5280,air_quality
+Basement,50.4455,30.5195,smart
+Laundry,50.4470,30.5230,standard
+LivingRoom,50.4501,30.5234,standard
+Broken,abc,30.5000,smart

@@ -1,0 +1,10 @@
+﻿name,lat,lon,type
+LivingRoom,50.4501,30.5234,standard
+Bedroom,50.4512,30.5201,air_quality
+Kitchen,50.4490,30.5240,smart
+Bathroom,50.4505,30.5250,smart
+Office,50.4520,30.5265,air_quality
+Garage,50.4475,30.5210,standard
+KidsRoom,50.4462,30.5225,air_quality
+Hallway,50.4530,30.5270,standard
+Balcony,50.4500,30.5200,smart
