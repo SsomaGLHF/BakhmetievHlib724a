@@ -1,0 +1,12 @@
+[
+  { "id": 1, "title": "Глечик з петриківським розписом", "category": "Кераміка", "master": "Олена Коваль", "description": "Глиняний глечик об'ємом 1 л, ручний розпис, покритий харчовою глазур'ю.", "priceUah": 850, "rating": 4.8, "stock": 5, "isCustomizable": true },
+  { "id": 2, "title": "Набір чашок \"Ранок\" (2 шт.)", "category": "Кераміка", "master": "Олена Коваль", "description": "Дві чашки по 300 мл ручного формування, можна замовити напис.", "priceUah": 1200, "rating": 4.6, "stock": 3, "isCustomizable": true },
+  { "id": 3, "title": "Обробна дошка з горіха", "category": "Дерево", "master": "Андрій Мельник", "description": "Цільний горіх, просочена льняною олією, 40×25 см.", "priceUah": 950, "rating": 4.9, "stock": 8, "isCustomizable": false },
+  { "id": 4, "title": "Дерев'яний конструктор для дітей", "category": "Дерево", "master": "Андрій Мельник", "description": "48 деталей з бука, екологічні фарби на водній основі.", "priceUah": 1450, "rating": 4.7, "stock": 0, "isCustomizable": false },
+  { "id": 5, "title": "В'язаний светр \"Карпати\"", "category": "Текстиль", "master": "Ірина Бондар", "description": "Вовна мериноса, етнічний орнамент, в'язання під розмір замовника.", "priceUah": 2800, "rating": 5.0, "stock": 2, "isCustomizable": true },
+  { "id": 6, "title": "Лляна скатертина з вишивкою", "category": "Текстиль", "master": "Ірина Бондар", "description": "Натуральний льон 140×180 см, ручна вишивка гладдю.", "priceUah": 1900, "rating": 4.5, "stock": 4, "isCustomizable": true },
+  { "id": 7, "title": "Срібні сережки \"Калина\"", "category": "Прикраси", "master": "Марія Ткачук", "description": "Срібло 925 проби, гарячі емалі.", "priceUah": 1650, "rating": 4.9, "stock": 6, "isCustomizable": false },
+  { "id": 8, "title": "Браслет з бісеру", "category": "Прикраси", "master": "Марія Ткачук", "description": "Чеський бісер, орнамент за вибором покупця.", "priceUah": 420, "rating": 4.3, "stock": 12, "isCustomizable": true },
+  { "id": 9, "title": "Соєва свічка \"Лаванда\"", "category": "Декор", "master": "Софія Лисенко", "description": "Соєвий віск, бавовняний ґніт, ефірна олія лаванди, 200 г.", "priceUah": 320, "rating": 4.4, "stock": 20, "isCustomizable": false },
+  { "id": 10, "title": "Плетений кошик з лози", "category": "Декор", "master": "Петро Гнатюк", "description": "Верболоза, діаметр 35 см, з ручками.", "priceUah": 780, "rating": 4.6, "stock": 0, "isCustomizable": true }
+]

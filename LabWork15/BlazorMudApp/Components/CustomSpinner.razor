@@ -1,0 +1,28 @@
+@* ЛР15, п. 4.1: власний компонент-спінер на основі Bootstrap.
+   Color – назва кольору Bootstrap (primary, secondary, success, danger, warning, info...)
+           або будь-який CSS-колір (red, #8d6e63) – тоді він задається через стиль.
+   Size  – розмір: 1..10 (множиться на 10 px). *@
+
+<div class="d-flex flex-column align-items-center justify-content-center gap-2 my-2">
+    <div class="spinner-border @ColorClass" style="width: @(PixelSize)px; height: @(PixelSize)px; @ColorStyle" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Text))
+    {
+        <span class="text-muted">@Text</span>
+    }
+</div>
+
+@code {
+    private static readonly HashSet<string> BootstrapColors =
+        ["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"];
+
+    [Parameter] public string Color { get; set; } = "primary"; // primary, secondary, success, danger...
+    [Parameter] public int Size { get; set; } = 3;             // від 1 до 10
+    [Parameter] public string? Text { get; set; }              // підпис під спінером (необов'язково)
+
+    private bool IsBootstrapColor => BootstrapColors.Contains(Color.ToLowerInvariant());
+    private string ColorClass => IsBootstrapColor ? $"text-{Color.ToLowerInvariant()}" : string.Empty;
+    private string ColorStyle => IsBootstrapColor ? string.Empty : $"color: {Color};";
+    private int PixelSize => Math.Clamp(Size, 1, 10) * 10;
+}

@@ -1,0 +1,68 @@
+@page "/table"
+@inject ProductService Products
+
+<PageTitle>Таблиця товарів</PageTitle>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Таблиця товарів</MudText>
+
+<MudTable Items="_products" Loading="_products is null" LoadingProgressColor="Color.Primary"
+          Hover="true" Striped="true" Dense="true" Elevation="2" RowsPerPage="5"
+          Filter="FilterFunc" SortLabel="Сортування">
+    <ToolBarContent>
+        <MudText Typo="Typo.h6">Вироби маркетплейсу</MudText>
+        <MudSpacer />
+        <MudTextField @bind-Value="_search" Placeholder="Пошук" Adornment="Adornment.Start"
+                      AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium"
+                      Immediate="true" Class="mt-0" />
+    </ToolBarContent>
+    <HeaderContent>
+        <MudTh><MudTableSortLabel SortBy="new Func<Product, object>(p => p.Id)">№</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<Product, object>(p => p.Title)">Назва</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<Product, object>(p => p.Category)">Категорія</MudTableSortLabel></MudTh>
+        <MudTh>Майстер</MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<Product, object>(p => p.PriceUah)">Ціна, грн</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<Product, object>(p => p.Rating)">Рейтинг</MudTableSortLabel></MudTh>
+        <MudTh>Наявність</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="№">@context.Id</MudTd>
+        <MudTd DataLabel="Назва">@context.Title</MudTd>
+        <MudTd DataLabel="Категорія">@context.Category</MudTd>
+        <MudTd DataLabel="Майстер">@context.Master</MudTd>
+        <MudTd DataLabel="Ціна, грн">@context.PriceUah.ToString("N0")</MudTd>
+        <MudTd DataLabel="Рейтинг">@context.Rating.ToString("0.0")</MudTd>
+        <MudTd DataLabel="Наявність">
+            @if (context.InStock)
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Success">@context.Stock шт.</MudChip>
+            }
+            else
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Error">немає</MudChip>
+            }
+        </MudTd>
+    </RowTemplate>
+    <LoadingContent>
+        <CustomSpinner Color="secondary" Size="4" Text="Завантаження таблиці..." />
+    </LoadingContent>
+    <NoRecordsContent>
+        <MudText>Нічого не знайдено.</MudText>
+    </NoRecordsContent>
+    <PagerContent>
+        <MudTablePager RowsPerPageString="Рядків на сторінці:" PageSizeOptions="new[] { 5, 10 }"
+                       InfoFormat="{first_item}–{last_item} з {all_items}" />
+    </PagerContent>
+</MudTable>
+
+@code {
+    private IReadOnlyList<Product>? _products;
+    private string _search = string.Empty;
+
+    protected override async Task OnInitializedAsync() => _products = await Products.GetProductsAsync();
+
+    private bool FilterFunc(Product p) =>
+        string.IsNullOrWhiteSpace(_search)
+        || p.Title.Contains(_search, StringComparison.OrdinalIgnoreCase)
+        || p.Category.Contains(_search, StringComparison.OrdinalIgnoreCase)
+        || p.Master.Contains(_search, StringComparison.OrdinalIgnoreCase);
+}

@@ -1,0 +1,69 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject CartState Cart
+
+<MudThemeProvider Theme="_theme" @bind-IsDarkMode="_isDarkMode" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout>
+    <MudAppBar Elevation="2">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start"
+                       OnClick="@(() => _drawerOpen = !_drawerOpen)" />
+        <MudIcon Icon="@Icons.Material.Filled.Storefront" Class="mx-2" />
+        <MudText Typo="Typo.h6">Handmade Marketplace</MudText>
+        <MudSpacer />
+        <MudToggleIconButton @bind-Toggled="_isDarkMode"
+                             Icon="@Icons.Material.Filled.DarkMode" Color="Color.Inherit"
+                             ToggledIcon="@Icons.Material.Filled.LightMode" ToggledColor="Color.Inherit" />
+        <MudBadge Content="@Cart.Count" Visible="@(Cart.Count > 0)" Color="Color.Secondary" Overlap="true" Class="mx-2">
+            <MudIconButton Icon="@Icons.Material.Filled.ShoppingCart" Color="Color.Inherit" Href="cart" />
+        </MudBadge>
+    </MudAppBar>
+
+    <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="1">
+        <MudNavMenu>
+            <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Головна (спінери)</MudNavLink>
+            <MudNavLink Href="catalog" Icon="@Icons.Material.Filled.ViewModule">Каталог виробів</MudNavLink>
+            <MudNavLink Href="table" Icon="@Icons.Material.Filled.TableChart">Таблиця товарів</MudNavLink>
+            <MudNavLink Href="cart" Icon="@Icons.Material.Filled.ShoppingCart">Кошик (@Cart.Count)</MudNavLink>
+        </MudNavMenu>
+        <div class="mt-auto pa-4">
+            <MudText Typo="Typo.caption" Color="Color.Secondary">ЛР15 · Blazor WebAssembly + MudBlazor</MudText>
+        </div>
+    </MudDrawer>
+
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.Large" Class="py-6">
+            @Body
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+@code {
+    private bool _drawerOpen = true;
+    private bool _isDarkMode;
+
+    private readonly MudTheme _theme = new()
+    {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#8d6e63",     // теплий коричневий – «дерево та глина»
+            Secondary = "#ff7043",
+            Tertiary = "#26a69a",
+            AppbarBackground = "#6d4c41"
+        },
+        PaletteDark = new PaletteDark
+        {
+            Primary = "#bcaaa4",
+            Secondary = "#ff8a65",
+            Tertiary = "#4db6ac"
+        }
+    };
+
+    // Підписка на зміни кошика: лічильник у шапці оновлюється з будь-якої сторінки
+    protected override void OnInitialized() => Cart.OnChange += StateHasChanged;
+
+    public void Dispose() => Cart.OnChange -= StateHasChanged;
+}

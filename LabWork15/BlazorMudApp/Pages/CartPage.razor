@@ -1,0 +1,74 @@
+@page "/cart"
+@implements IDisposable
+@inject CartState Cart
+@inject ISnackbar Snackbar
+
+<PageTitle>Кошик</PageTitle>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Кошик</MudText>
+
+@if (Cart.Items.Count == 0)
+{
+    <MudAlert Severity="Severity.Info">
+        Кошик порожній. Перейдіть до <MudLink Href="catalog">каталогу</MudLink>, щоб додати вироби.
+    </MudAlert>
+}
+else
+{
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudSimpleTable Hover="true" Dense="true">
+            <thead>
+                <tr>
+                    <th>Виріб</th>
+                    <th>Ціна, грн</th>
+                    <th>Кількість</th>
+                    <th>Сума, грн</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Cart.Items)
+                {
+                    <tr>
+                        <td>@item.Product.Title</td>
+                        <td>@item.Product.PriceUah.ToString("N0")</td>
+                        <td>
+                            <MudIconButton Icon="@Icons.Material.Filled.Remove" Size="Size.Small"
+                                           OnClick="@(() => Cart.ChangeQuantity(item.Product.Id, -1))" />
+                            @item.Quantity
+                            <MudIconButton Icon="@Icons.Material.Filled.Add" Size="Size.Small"
+                                           Disabled="@(item.Quantity >= item.Product.Stock)"
+                                           OnClick="@(() => Cart.ChangeQuantity(item.Product.Id, 1))" />
+                        </td>
+                        <td>@item.Total.ToString("N0")</td>
+                        <td>
+                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small"
+                                           OnClick="@(() => Cart.Remove(item.Product.Id))" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </MudSimpleTable>
+        <MudDivider Class="my-3" />
+        <div class="d-flex justify-space-between align-center flex-wrap gap-2">
+            <MudText Typo="Typo.h6">Разом: @Cart.Count шт. на @Cart.Total.ToString("N0") грн</MudText>
+            <div class="d-flex gap-2">
+                <MudButton Variant="Variant.Outlined" Color="Color.Error" OnClick="Cart.Clear">Очистити</MudButton>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Check"
+                           OnClick="Checkout">Оформити замовлення</MudButton>
+            </div>
+        </div>
+    </MudPaper>
+}
+
+@code {
+    protected override void OnInitialized() => Cart.OnChange += StateHasChanged;
+
+    private void Checkout()
+    {
+        Snackbar.Add($"Замовлення на {Cart.Total:N0} грн оформлено (демо)", Severity.Success);
+        Cart.Clear();
+    }
+
+    public void Dispose() => Cart.OnChange -= StateHasChanged;
+}

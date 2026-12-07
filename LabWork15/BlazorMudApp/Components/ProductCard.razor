@@ -1,0 +1,46 @@
+@* Картка виробу. Дані приходять через [Parameter], а дії користувача
+   передаються батьківському компоненту через EventCallback. *@
+
+<MudCard Elevation="3" Style="height: 100%; display: flex; flex-direction: column;">
+    <MudCardHeader>
+        <CardHeaderAvatar>
+            <MudAvatar Color="Color.Secondary">@Product.Title[0]</MudAvatar>
+        </CardHeaderAvatar>
+        <CardHeaderContent>
+            <MudText Typo="Typo.subtitle1"><b>@Product.Title</b></MudText>
+            <MudText Typo="Typo.body2" Color="Color.Secondary">Майстер: @Product.Master</MudText>
+        </CardHeaderContent>
+    </MudCardHeader>
+    <MudCardContent Style="flex-grow: 1;">
+        <div class="d-flex flex-wrap gap-1 mb-2">
+            <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Outlined">@Product.Category</MudChip>
+            @if (Product.IsCustomizable)
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Tertiary" Icon="@Icons.Material.Filled.Brush">Під замовлення</MudChip>
+            }
+            @if (!Product.InStock)
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Error">Немає в наявності</MudChip>
+            }
+        </div>
+        <MudText Typo="Typo.body2">@Product.Description</MudText>
+        <div class="d-flex align-center gap-1 mt-2">
+            <MudRating ReadOnly="true" SelectedValue="@((int)Math.Round(Product.Rating))" Size="Size.Small" />
+            <MudText Typo="Typo.caption">@Product.Rating.ToString("0.0")</MudText>
+        </div>
+    </MudCardContent>
+    <MudCardActions Class="d-flex justify-space-between px-4 pb-4">
+        <MudText Typo="Typo.h6" Color="Color.Primary">@Product.PriceUah.ToString("N0") грн</MudText>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.AddShoppingCart"
+                   Disabled="@(!Product.InStock)"
+                   OnClick="@(() => OnAddToCart.InvokeAsync(Product))">
+            У кошик
+        </MudButton>
+    </MudCardActions>
+</MudCard>
+
+@code {
+    [Parameter, EditorRequired] public Product Product { get; set; } = default!;
+    [Parameter] public EventCallback<Product> OnAddToCart { get; set; }
+}

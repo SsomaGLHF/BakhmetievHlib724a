@@ -1,0 +1,31 @@
+@* Фільтр категорій. Підтримує двостороннє прив'язування @bind-Selected:
+   батьківський компонент отримує нове значення через EventCallback SelectedChanged. *@
+
+<div class="d-flex flex-wrap gap-2">
+    <MudButton Variant="@(Selected is null ? Variant.Filled : Variant.Outlined)"
+               Color="Color.Primary" Size="Size.Small"
+               OnClick="@(() => SelectAsync(null))">
+        Усі (@TotalCount)
+    </MudButton>
+    @foreach (var category in Categories)
+    {
+        <MudButton Variant="@(Selected == category ? Variant.Filled : Variant.Outlined)"
+                   Color="Color.Primary" Size="Size.Small"
+                   OnClick="@(() => SelectAsync(category))">
+            @category
+        </MudButton>
+    }
+</div>
+
+@code {
+    [Parameter] public IReadOnlyList<string> Categories { get; set; } = [];
+    [Parameter] public int TotalCount { get; set; }
+    [Parameter] public string? Selected { get; set; }
+    [Parameter] public EventCallback<string?> SelectedChanged { get; set; }
+
+    private async Task SelectAsync(string? category)
+    {
+        Selected = category;
+        await SelectedChanged.InvokeAsync(category);
+    }
+}

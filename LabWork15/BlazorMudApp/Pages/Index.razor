@@ -1,0 +1,87 @@
+@page "/"
+
+<PageTitle>Головна — спінери</PageTitle>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Компоненти Blazor та MudBlazor</MudText>
+<MudText Typo="Typo.body1" Class="mb-6">
+    Лабораторна робота №15. Порівняння власного компонента <code>CustomSpinner</code>
+    та готового компонента <code>MudProgressCircular</code> з бібліотеки MudBlazor.
+</MudText>
+
+<MudGrid>
+    @* п. 4.2: використання власного компонента *@
+    <MudItem xs="12" md="6">
+        <MudPaper Elevation="2" Class="pa-4" Style="height: 100%;">
+            <MudText Typo="Typo.h6" GutterBottom="true">Власний компонент CustomSpinner</MudText>
+            <CustomSpinner Color="red" Size="8" Text="Color=&quot;red&quot; Size=&quot;8&quot;" />
+            <div class="d-flex justify-space-around flex-wrap mt-4">
+                <CustomSpinner Color="primary" Size="3" Text="primary" />
+                <CustomSpinner Color="success" Size="4" Text="success" />
+                <CustomSpinner Color="warning" Size="5" Text="warning" />
+                <CustomSpinner Color="#8d6e63" Size="6" Text="#8d6e63" />
+            </div>
+        </MudPaper>
+    </MudItem>
+
+    @* п. 5.1: використання готового компонента MudBlazor *@
+    <MudItem xs="12" md="6">
+        <MudPaper Elevation="2" Class="pa-4" Style="height: 100%;">
+            <MudText Typo="Typo.h6" GutterBottom="true">MudProgressCircular з MudBlazor</MudText>
+            <div class="d-flex justify-center my-2">
+                <MudProgressCircular Indeterminate="true" Color="Color.Primary" Style="height:70px;width:70px;" />
+            </div>
+            <div class="d-flex justify-space-around align-center flex-wrap mt-4">
+                <MudProgressCircular Indeterminate="true" Color="Color.Secondary" Size="Size.Small" />
+                <MudProgressCircular Indeterminate="true" Color="Color.Tertiary" Size="Size.Medium" />
+                <MudProgressCircular Indeterminate="true" Color="Color.Success" Size="Size.Large" />
+                <MudProgressCircular Color="Color.Info" Size="Size.Large" Value="@_progress" />
+            </div>
+            <MudText Typo="Typo.caption" Align="Align.Center" Class="mt-2 d-block">Small · Medium · Large · визначений прогрес @_progress%</MudText>
+        </MudPaper>
+    </MudItem>
+
+    @* Обробка подій та стан: імітація завантаження *@
+    <MudItem xs="12">
+        <MudPaper Elevation="2" Class="pa-4">
+            <MudText Typo="Typo.h6" GutterBottom="true">Імітація завантаження даних</MudText>
+            <MudStack Row="true" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Spacing="3">
+                <MudSlider @bind-Value="_progress" Min="0" Max="100" Step="5" Color="Color.Info" Style="max-width: 300px;">
+                    Прогрес: @_progress%
+                </MudSlider>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="_isLoading"
+                           StartIcon="@Icons.Material.Filled.CloudDownload" OnClick="SimulateLoadingAsync">
+                    Завантажити
+                </MudButton>
+            </MudStack>
+            @if (_isLoading)
+            {
+                <MudProgressLinear Color="Color.Primary" Value="@_progress" Class="my-4" />
+                <CustomSpinner Color="info" Size="4" Text="Завантаження каталогу..." />
+            }
+            else if (_loadedAt is not null)
+            {
+                <MudAlert Severity="Severity.Success" Class="mt-4">Дані завантажено о @_loadedAt?.ToString("HH:mm:ss")</MudAlert>
+            }
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+@code {
+    private int _progress = 40;
+    private bool _isLoading;
+    private DateTime? _loadedAt;
+
+    private async Task SimulateLoadingAsync()
+    {
+        _isLoading = true;
+        _progress = 0;
+        while (_progress < 100)
+        {
+            await Task.Delay(150);
+            _progress += 10;
+            StateHasChanged();
+        }
+        _isLoading = false;
+        _loadedAt = DateTime.Now;
+    }
+}

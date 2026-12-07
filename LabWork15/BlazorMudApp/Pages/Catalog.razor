@@ -1,0 +1,89 @@
+@page "/catalog"
+@inject ProductService Products
+@inject CartState Cart
+@inject ISnackbar Snackbar
+
+<PageTitle>Каталог виробів</PageTitle>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Каталог виробів ручної роботи</MudText>
+
+@if (_products is null)
+{
+    <MudPaper Elevation="0" Class="pa-8">
+        <CustomSpinner Color="primary" Size="6" Text="Завантажуємо вироби майстрів..." />
+    </MudPaper>
+}
+else
+{
+    <MudGrid Class="mb-4">
+        <MudItem xs="12" sm="6" md="3">
+            <StatCard Title="Виробів у каталозі" Value="@_products.Count.ToString()" Icon="@Icons.Material.Filled.Inventory2" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <StatCard Title="Майстрів" Value="@_products.Select(p => p.Master).Distinct().Count().ToString()"
+                      Icon="@Icons.Material.Filled.Person" Color="Color.Secondary" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <StatCard Title="Під замовлення" Value="@_products.Count(p => p.IsCustomizable).ToString()"
+                      Icon="@Icons.Material.Filled.Brush" Color="Color.Tertiary" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <StatCard Title="Середня ціна, грн" Value="@_products.Average(p => p.PriceUah).ToString("N0")"
+                      Icon="@Icons.Material.Filled.Payments" Color="Color.Info" />
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Elevation="1" Class="pa-4 mb-4">
+        <MudStack Spacing="3">
+            <MudTextField @bind-Value="_search" Label="Пошук за назвою або майстром" Variant="Variant.Outlined"
+                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
+                          Immediate="true" Clearable="true" />
+            <CategoryFilter Categories="_categories" TotalCount="_products.Count" @bind-Selected="_category" />
+            <MudSwitch @bind-Value="_onlyInStock" Color="Color.Primary" Label="Лише в наявності" />
+        </MudStack>
+    </MudPaper>
+
+    @if (!Filtered.Any())
+    {
+        <MudAlert Severity="Severity.Info">За заданими умовами виробів не знайдено.</MudAlert>
+    }
+    else
+    {
+        <MudGrid>
+            @foreach (var product in Filtered)
+            {
+                <MudItem xs="12" sm="6" lg="4" @key="product.Id">
+                    <ProductCard Product="product" OnAddToCart="AddToCart" />
+                </MudItem>
+            }
+        </MudGrid>
+    }
+}
+
+@code {
+    private IReadOnlyList<Product>? _products;
+    private IReadOnlyList<string> _categories = [];
+    private string? _category;
+    private string _search = string.Empty;
+    private bool _onlyInStock;
+
+    private IEnumerable<Product> Filtered => (_products ?? [])
+        .Where(p => _category is null || p.Category == _category)
+        .Where(p => !_onlyInStock || p.InStock)
+        .Where(p => string.IsNullOrWhiteSpace(_search)
+                    || p.Title.Contains(_search, StringComparison.OrdinalIgnoreCase)
+                    || p.Master.Contains(_search, StringComparison.OrdinalIgnoreCase));
+
+    protected override async Task OnInitializedAsync()
+    {
+        _products = await Products.GetProductsAsync();
+        _categories = await Products.GetCategoriesAsync();
+    }
+
+    // Обробник події дочірнього компонента ProductCard
+    private void AddToCart(Product product)
+    {
+        Cart.Add(product);
+        Snackbar.Add($"«{product.Title}» додано до кошика", Severity.Success);
+    }
+}
