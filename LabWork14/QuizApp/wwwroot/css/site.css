@@ -1,0 +1,66 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+/* ЛР14, крок 46: власне оформлення сторінок з логічними задачами */
+body {
+  background-color: #f4f6fb;
+}
+
+.navbar {
+  background: linear-gradient(90deg, #ffffff 0%, #e8efff 100%) !important;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: #3b4cca !important;
+}
+
+h1 {
+  color: #3b4cca;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.quiz-table {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(59, 76, 202, 0.12);
+}
+
+.quiz-table thead th {
+  background-color: #3b4cca;
+  color: #ffffff;
+  border-bottom: none;
+}
+
+.quiz-table tbody tr:hover {
+  background-color: #eef2ff;
+}
+
+.search-info {
+  font-style: italic;
+  color: #555;
+}
