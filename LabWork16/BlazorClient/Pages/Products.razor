@@ -1,0 +1,51 @@
+@page "/products"
+@inject HttpClient Http
+
+<MudText Typo="Typo.h4" GutterBottom="true">Вироби ручної роботи</MudText>
+
+@if (_error is not null)
+{
+    <MudAlert Severity="Severity.Error">@_error</MudAlert>
+}
+else if (_products is null)
+{
+    <MudProgressCircular Indeterminate="true" />
+}
+else
+{
+    <MudSimpleTable Hover="true" Striped="true">
+        <thead>
+            <tr><th>Назва</th><th>Категорія</th><th>Майстер</th><th>Ціна, грн</th><th>Залишок</th><th>Під замовлення</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in _products)
+            {
+                <tr>
+                    <td>@p.Title</td>
+                    <td>@p.Category</td>
+                    <td>@p.Master</td>
+                    <td>@p.PriceUah.ToString("N0")</td>
+                    <td>@p.Stock</td>
+                    <td>@(p.IsCustomizable ? "так" : "ні")</td>
+                </tr>
+            }
+        </tbody>
+    </MudSimpleTable>
+}
+
+@code {
+    private List<Product>? _products;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _products = await Http.GetFromJsonAsync<List<Product>>("api/products");
+        }
+        catch (HttpRequestException ex)
+        {
+            _error = $"Сервер недоступний: {ex.Message}";
+        }
+    }
+}

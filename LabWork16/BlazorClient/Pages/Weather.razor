@@ -1,0 +1,39 @@
+@page "/weather"
+@inject HttpClient Http
+
+<h3>Weather Forecast</h3>
+
+@if (errorMessage is not null)
+{
+    <p>@errorMessage</p>
+}
+else if (forecasts == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <ul>
+        @foreach (var forecast in forecasts)
+        {
+            <li>@forecast</li>
+        }
+    </ul>
+}
+
+@code {
+    private string[]? forecasts;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            forecasts = await Http.GetFromJsonAsync<string[]>("api/weather");
+        }
+        catch (HttpRequestException ex)
+        {
+            errorMessage = $"Сервер недоступний: {ex.Message}";
+        }
+    }
+}
