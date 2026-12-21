@@ -1,4 +1,0 @@
-# Зовнішні бібліотеки, необхідні для роботи комплексу
-# (socket, json, threading, queue, argparse, math -- вбудовані у Python)
-
-requests>=2.28
